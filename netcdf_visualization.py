@@ -2616,11 +2616,13 @@ class shaedit():
                     if var._value is not None: # => var's data is detached from the file
                         var.save_in_file()
 
+                print('SUCESSFULLY SAVED VARIABLE #{:}'.format(k))
+
             except RuntimeError as err:
                 if hasattr(var, 'name'):
-                    print('Could not save varaible "{:}"'.format(var.name))
+                    print('Could not save variable "{:}"'.format(var.name))
                 else:
-                    print('Could not save varaible #{:}'.format(k))
+                    print('Could not save variable #{:}'.format(k))
 
                 print(err)
 
