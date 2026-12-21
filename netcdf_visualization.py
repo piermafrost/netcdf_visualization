@@ -1442,7 +1442,7 @@ class ncGriddedVar(physical_array):
             # clim argument:
             if clim is not None:
 
-                if clim == 'c' or clim == 'centrered': #=> colormap range centered on 0
+                if isinstance(clim, str) and (clim=='c' or clim=='centered'): #=> colormap range centered on 0
 
                     if 'vmin' not in plot2D_kwargs and 'vmax' not in plot2D_kwargs:
                         # + + + + + + + + + + + + + #
