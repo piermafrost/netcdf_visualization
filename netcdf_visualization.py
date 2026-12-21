@@ -2211,9 +2211,10 @@ class shaedit():
         self.subfig.set_visible(status)
         for obj in self.subgui.values():
             obj.ax.set_visible(status)
-            if hasattr(obj, 'circles'):
-                for c in obj.circles:
-                    c.set_visible(status)
+            try:
+                obj.set_radio_props({'visible': status})
+            except AttributeError:
+                pass
 
 
     # Class methods to connect to widgets
