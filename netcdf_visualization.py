@@ -1784,7 +1784,7 @@ class load():
                 self.Earth_model['flattening']      = 0.0033528106647474805
                 self.Earth_model['eccentricity']    = 0.08181919084262157
 
-            if self.Grid_area == np.array(1.):
+            if np.array_equal(self.Grid_area, np.array(1.)):
                 print('WARNING: horizontal grid area automatically computed using Earth model')
                 self.Grid_area = cell_area(self._longitude.bounds[:,0], self._latitude.bounds[:,0],
                                            self._longitude.bounds[:,1], self._latitude.bounds[:,1],
