@@ -1739,11 +1739,11 @@ class load():
 
         if 'area' in self._netCDF4_Dataset_original_object.variables.keys():
             areavar = 'area'
-        if 'cell_area' in self._netCDF4_Dataset_original_object.variables.keys():
+        elif 'cell_area' in self._netCDF4_Dataset_original_object.variables.keys():
             areavar = 'cell_area'
-        if 'grid_area' in self._netCDF4_Dataset_original_object.variables.keys():
+        elif 'grid_area' in self._netCDF4_Dataset_original_object.variables.keys():
             areavar = 'grid_area'
-        if 'grid_cell_area' in self._netCDF4_Dataset_original_object.variables.keys():
+        elif 'grid_cell_area' in self._netCDF4_Dataset_original_object.variables.keys():
             areavar = 'grid_cell_area'
         else:
             areavar = None
