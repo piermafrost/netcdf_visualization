@@ -923,7 +923,7 @@ class ncGriddedVar(physical_array):
             raise TypeError('The dataset specified in the method must be a "load" instance')
 
         if self.name in dset.variables:
-            print('variable "'+self.name+'", already present in dataset')
+            raise KeyError('variable "'+self.name+'", already present in dataset')
         else:
             dset.create_new_var(self)
 
