@@ -210,17 +210,15 @@ class ncDimension(physical_array):
                 else:
                     self.axis             = ''
 
+                if hasattr(self._nc4_parent_variable, 'positive'):
+                    self.positive         = self._nc4_parent_variable.positive
+
             else:
                 print('WARNING: Dimension "'+name+'" does not have corresponding variable. Use 1,...,N instead')
                 self._nc4_parent_variable = None
                 self.positions            = np.arange(1, self.size+1, 1)
                 self.bounds               = None
                 self.bounds_1D            = None
-
-            if hasattr(self._nc4_parent, 'positive'):
-                self.positive             = self._nc4_parent.positive.lower()
-            else:
-                self.positive             = 'up'
 
 
         # Compute boundaries or positions if not found nor documented:
