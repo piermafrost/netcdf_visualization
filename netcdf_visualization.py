@@ -757,7 +757,7 @@ class ncGriddedVar(physical_array):
             elif type(idx) is slice:
                 currdim = self.dimensions[i]
 
-                if (idx.start is None or type(idx.start) is int) and (idx.stop is None or type(idx.stop) is int):
+                if (idx.start is None or isinstance(idx.start, int)) and (idx.stop is None or isinstance(idx.stop, int)):
                     slc = idx
                 else:
                     # Consider the slicing indices are in dimension positions (eg, latitude positions, longitude positions...)
@@ -780,7 +780,7 @@ class ncGriddedVar(physical_array):
 
                         irange = np.argwhere(np.logical_and((incpos >= x0), (incpos <= x1)))
 
-                    slc = slice(irange[0][0], irange[-1][0])
+                    slc = slice(irange[0][0], irange[-1][0]+1)
 
                 # Create new dimensions by slicing old one
                 new_dimensions.append(ncDimension(currdim.name,
