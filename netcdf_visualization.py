@@ -765,20 +765,21 @@ class ncGriddedVar(physical_array):
                     print('Warning: slicing of dimension "'+currdim.name+'" interpreted as dimension "physical" positions')
                     #
                     orient = np.sign(currdim.positions[-1] - currdim.positions[0])
-                    incpos = orient*currdim.positions
+                    inc_lw_bnds = orient*currdim.bounds[0,:]
+                    inc_up_bnds = orient*currdim.bounds[1,:]
                     #
                     if idx.start is None:
                         x1 = orient*idx.stop
-                        irange = np.argwhere(incpos <= x1)
+                        irange = np.argwhere(inc_lw_bnds <= x1)
                     elif idx.stop is None:
                         x0 = orient*idx.start
-                        irange = np.argwhere(incpos >= x0)
+                        irange = np.argwhere(inc_up_bnds >= x0)
                     else: # None of them are 'None'
                         x0, x1 = orient*idx.start, orient*idx.stop
                         if x0 > x1:
                             x0, x1 = x1, x0
 
-                        irange = np.argwhere(np.logical_and((incpos >= x0), (incpos <= x1)))
+                        irange = np.argwhere(np.logical_and((inc_up_bnds >= x0), (inc_lw_bnds <= x1)))
 
                     slc = slice(irange[0][0], irange[-1][0]+1)
 
