@@ -2527,14 +2527,13 @@ class shaedit():
                         break
                 #
                 # Variable definition
-                newvar = ds.createVariable('new_var_{:}'.format(len(self.variables)+1),
-                                        datatype=dtype, dimensions=self.current_var.dimensions,
-                                        fill_value=fill_value)
+                newvar = ds.createVariable(name, datatype=dtype,
+                                           dimensions=self.current_var.dimensions, fill_value=fill_value)
                 #
                 # Copy variable attributes
                 for att in self.current_var.ncattrs():
                     if att not in ['name', 'missing_value', 'fill_value', '_FillValue']:
-                        ds.variables[self.current_var].setncattr(att, self.current_var.getncattr(att))
+                        newvar.setncattr(att, self.current_var.getncattr(att))
                 #
                 # Copy variable data
                 newvar[:] = self._new_array
