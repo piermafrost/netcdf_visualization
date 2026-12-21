@@ -32,8 +32,8 @@ def cell_area_sphere(x0, y0, x1, y1, r):
     '''
     nx = x0.size
     ny = y0.size
-    return (r**2)  *  np.matmul( np.reshape((x1-x0), (nx,1)),
-                                 np.reshape((np.sin(y1) - np.sin(y0)), (1,ny)))
+    return (r**2)  *  np.matmul(np.reshape(np.abs(x1-x0), (nx,1)),
+                                np.reshape(np.abs(np.sin(y1) - np.sin(y0)), (1,ny)))
 
 
 def cell_area(lon0, lat0, lon1, lat1, a, ecc=0):

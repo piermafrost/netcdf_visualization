@@ -1786,9 +1786,9 @@ class load():
 
             if self.Grid_area == np.array(1.):
                 print('WARNING: horizontal grid area automatically computed using Earth model')
-                self.Grid_area = cell_area( self._longitude.bounds[:,0], self._latitude.bounds[:,0],
-                                            self._longitude.bounds[:,1], self._latitude.bounds[:,1],
-                                            self.Earth_model['semi_major_axis'], self.Earth_model['eccentricity'])
+                self.Grid_area = cell_area(self._longitude.bounds[:,0], self._latitude.bounds[:,0],
+                                           self._longitude.bounds[:,1], self._latitude.bounds[:,1],
+                                           self.Earth_model['semi_major_axis'], self.Earth_model['eccentricity'])
                 self.Grid_area = self.Grid_area.transpose()
                 self.Grid_area_units = 'm2'
 
