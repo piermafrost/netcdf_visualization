@@ -378,7 +378,7 @@ class ncGriddedVar(physical_array):
                 self.shape            = shape
                 self.units            = units
 
-                # Optional attributes:
+                # Optional attributes => 1) seek in keywords arguments, 2) seek in potential "linked to" variable (when relevant):
 
                 if 'size' in kwargs.keys():
                     self.size = kwargs['size']
@@ -393,15 +393,23 @@ class ncGriddedVar(physical_array):
 
                 if 'coordinates' in kwargs.keys():
                     self.coordinates = kwargs['coordinates']
+                elif hasattr(link_to, 'coordinates'):
+                    self.coordinates = link_to.coordinates
 
                 if 'long_name' in kwargs.keys():
                     self.long_name = kwargs['long_name']
+                elif hasattr(link_to, 'long_name'):
+                    self.long_name = link_to.long_name
 
                 if 'standard_name' in kwargs.keys():
                     self.standard_name = kwargs['standard_name']
+                elif hasattr(link_to, 'standard_name'):
+                    self.standard_name = link_to.standard_name
 
                 if 'title' in kwargs.keys():
                     self.title = kwargs['title']
+                elif hasattr(link_to, 'title'):
+                    self.title = link_to.title
 
                 # Grid attributes:
 
