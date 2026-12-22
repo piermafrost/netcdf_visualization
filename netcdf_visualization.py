@@ -1171,7 +1171,7 @@ class ncGriddedVar(physical_array):
 
         else:
 
-            kwargs = {}
+            kwargs = {'units': self.units+'^'+str(other)}
 
             if hasattr(self, 'long_name'):
                 kwargs['long_name'] = self.long_name+' ^ '+str(other)
