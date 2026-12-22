@@ -244,7 +244,7 @@ A warning confirms that the physical interpretation is in use. Keep these limits
 
 - A step is ignored.
 - A range matching no cell, or only one, raises an `IndexError`.
-- A single float (`tas[0, 5.0, :]`) is not accepted. => TO IMPROVE?
+- A single float (`tas[0, 5.0, :]`) is not accepted.
 
 Not supported: `tas[0]` on a multi-dimensional variable, `...`, index lists, boolean masks and numpy integers (convert with `int(i)`).
 For anything complex, working directly on the data array is needed: `tas.getValue()[...]`.
@@ -573,12 +573,13 @@ total = (flux.getValue() * ds.Grid_area[None, :, :]).sum(axis=(1, 2))   # (time,
 `mean` and `integrate` raise an `AxisError` for files with latitude but no longitude (zonal means), and for sections such as `tas[0, :, 3]` or `tas.mean("lon")`.
 *Workaround:* average both dimensions together, or use `numpy.ma.average` with cosine-latitude weights.
 
-### Future directiosn for improvements:
+### Future directions for improvements:
 
 * Correct the integration issues
 * Smarter data-access handling, so that the entire field of data is not read from file, if unnecessary.
 * Implement a mode without units checking
 * Implement a "regional grid" mode
+* Coordinates slicing with steps and single values
 
 
 ## 10. Auxiliary modules
