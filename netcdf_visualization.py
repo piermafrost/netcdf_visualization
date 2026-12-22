@@ -1055,7 +1055,10 @@ class ncGriddedVar(physical_array):
 
         kwargs = {}
 
-        kwargs['units'] = self.units+'/'+other.units
+        if ' ' in other.units or '/' in other.units:
+            kwargs['units'] = self.units+'/('+other.units+')'
+        else:
+            kwargs['units'] = self.units+'/'+other.units
 
         if hasattr(self, 'long_name') and hasattr(other, 'long_name'):
             kwargs['long_name'] = self.long_name+' / '+other.long_name
@@ -1078,6 +1081,9 @@ class ncGriddedVar(physical_array):
 
     # Define scalar addition
     def __radd__(self, other):
+        '''
+        NOTE: assume units of the added element is consistent
+        '''
         # TO DO IN THE FUTURE: test if "other" has a units
 
         kwargs = {}
@@ -1100,6 +1106,9 @@ class ncGriddedVar(physical_array):
 
     # Define scalar substraction
     def __rsub__(self, other):
+        '''
+        NOTE: assume units of the subtracted element is consistent
+        '''
         # TO DO IN THE FUTURE: test if "other" has a units
 
         kwargs = {}
@@ -1122,6 +1131,9 @@ class ncGriddedVar(physical_array):
 
     # Define scalar multpiplication
     def __rmul__(self, other):
+        '''
+        NOTE: assume multiplying element is dimensionless
+        '''
         # TO DO IN THE FUTURE: test if "other" has a units a update self.units 
 
         kwargs = {}
@@ -1145,14 +1157,22 @@ class ncGriddedVar(physical_array):
     # Define variables or scalar power operator
     def __pow__(self, other):
 
+        kwargs = {}
+
         if self._check_type(other, raiseerror=False):
 
             # Mandatory conditions:
             self._check_compatibility(other)
 
-            kwargs = {}
+            if ' ' in self.units or '/' in self.units:
+                kwargs['units'] = '('+self.units+')'
+            else:
+                kwargs['units'] = self.units
 
-            kwargs['units'] = self.units+'^'+other.units
+            if ' ' in other.units or '/' in other.units:
+                kwargs['units'] += '^('+other.units+')'
+            else:
+                kwargs['units'] += '^'+other.units
 
             if hasattr(self, 'long_name') and hasattr(other, 'long_name'):
                 kwargs['long_name'] = self.long_name+' ^ ('+other.long_name+')'
@@ -1171,7 +1191,10 @@ class ncGriddedVar(physical_array):
 
         else:
 
-            kwargs = {'units': self.units+'^'+str(other)}
+            if ' ' in self.units or '/' in self.units:
+                kwargs['units'] = '('+self.units+')^'+str(other)
+            else:
+                kwargs['units'] = self.units+'^'+str(other)
 
             if hasattr(self, 'long_name'):
                 kwargs['long_name'] = self.long_name+' ^ '+str(other)
