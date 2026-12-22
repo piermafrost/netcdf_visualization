@@ -2001,7 +2001,7 @@ class shaedit():
     The arrays will be stored in `obj.arrays`
     '''
 
-    def __init__(self, *args, fig=None, ax=None, cax=None, cmap=None, clim=None, show=True, invert_axis='none'):
+    def __init__(self, *args, fig=None, ax=None, cax=None, cmap=None, clim=None, invert_axis='none', show=True):
         '''
         *args must be numpy.ndarray, netCDF4.Variable or ncGriddedVar instances.
         Cf docstring of "shaedit" class.
