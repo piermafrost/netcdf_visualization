@@ -1783,8 +1783,10 @@ class load():
                 self.Grid_area = self._netCDF4_Dataset_original_object.variables[areavar][:,:].data
                 self.Grid_area[self._netCDF4_Dataset_original_object.variables[areavar][:,:].mask] = 0
                 self.Grid_area_units = self._netCDF4_Dataset_original_object.variables[areavar].units
+            else:
+                areavar = None
 
-        else:
+        if areavar is None:
             self.Grid_area = np.array(1.)
             self.Grid_area_units = ''
 
