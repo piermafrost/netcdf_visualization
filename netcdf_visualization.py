@@ -2629,8 +2629,8 @@ class shaedit():
         '''
         Method to get back to initial axis bounds (xlim and ylim)
         '''
-        self.ax.set_xlim((0, self.shape[1]))
-        self.ax.set_ylim((0, self.shape[0]))
+        self.ax.set_xbound(0, self.shape[1])
+        self.ax.set_ybound(0, self.shape[0])
         plt.draw()
 
 
